@@ -468,3 +468,29 @@ body.is-gated .hero-jp{animation-play-state:paused}
   .point-list i{margin:8px 0 0}
   .point-list span{grid-column:2}
 }
+
+/* ---------- 改行の整え（文節で折り返す・最終行に1〜2文字だけ残さない） ---------- */
+.kp{word-break:keep-all;overflow-wrap:anywhere}
+p,li,dd,blockquote,figcaption{line-break:strict;text-wrap:pretty}
+h1,h2,h3{line-break:strict;text-wrap:balance}
+@media (max-width:768px){
+  body{letter-spacing:.05em}
+  .shop-body{font-size:13.5px}
+  .shop-msg{font-size:14px;padding-left:20px}
+  .shop-meta h2{font-size:19px;letter-spacing:.1em}
+  .sec-light .flow li{font-size:12.5px}
+  .more p{letter-spacing:.12em}
+}
+.nb{white-space:nowrap}
+.hero-text .w{display:inline-block;white-space:nowrap}
+.hero-text .w>span{white-space:normal}
+@media (max-width:768px){
+  .hero-text{font-size:clamp(30px,9.2vw,44px);line-height:1.25;text-wrap:balance}
+  .shop .block-en{font-size:clamp(40px,12.5vw,60px)}
+  .shop .block-en.is-jp{font-size:clamp(38px,11.5vw,56px)}
+}
+.hero-text .w{opacity:1;animation:none}
+/* 対応ブラウザでは本文も文節単位で折り返す */
+@supports (word-break:auto-phrase){
+  .lead p,.shop-body p,.shop-msg,.point-list span,.benefits li,.flow span,.entry-side>p,.form-note,.footer-info,.agegate-note{word-break:auto-phrase}
+}

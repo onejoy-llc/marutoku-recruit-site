@@ -12,6 +12,21 @@
     if (im.complete && im.naturalWidth === 0 && im.getAttribute('loading') !== 'lazy') drop();
   });
 
+  /* ====== 文末の数文字をひとまとめにして、最終行に1〜2文字だけ残るのを防ぐ ====== */
+  $$('.lead p,.shop-body p,.shop-msg,.point-list span,.benefits li,.flow span,.entry-side>p,.form-note,.form-demo,.footer-info,.footer-legal,.agegate-note').forEach((el) => {
+    [...el.childNodes].forEach((n) => {
+      if (n.nodeType !== 3) return;
+      const t = n.textContent.replace(/\s+$/, '');
+      if (t.trim().length < 12) return;
+      const keep = 6;
+      const tail = document.createElement('span');
+      tail.className = 'nb';
+      tail.textContent = t.slice(-keep);
+      n.textContent = t.slice(0, -keep);
+      n.after(tail);
+    });
+  });
+
   /* ====== シルクのような光のゆらぎ（canvas） ====== */
   const TONES = {
     light: [[247, 247, 249], [198, 198, 204]],
@@ -70,8 +85,9 @@
   let cur = 0, timer = null;
   function typeText(str) {
     heroText.classList.remove('is-out');
-    heroText.innerHTML = [...str].map((ch, i) =>
-      `<span style="animation-delay:${(0.25 + i * 0.045).toFixed(3)}s">${ch}</span>`).join('');
+    let i = 0;
+    heroText.innerHTML = str.split(' ').map((word) => '<span class="w">' + [...word].map((ch) =>
+      `<span style="animation-delay:${(0.25 + (i++) * 0.045).toFixed(3)}s">${ch}</span>`).join('') + '</span>').join(' ');
     heroText.setAttribute('aria-label', str);
   }
   function go(n) {
