@@ -498,3 +498,5 @@ h1,h2,h3{line-break:strict;text-wrap:balance}
 /* ---------- 見出し構造（店名=h2・キャッチ=h3） ---------- */
 h2.block-en{font-weight:400}
 #footer small{font-family:var(--mincho)}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
